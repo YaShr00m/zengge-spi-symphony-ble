@@ -11,6 +11,10 @@ captured from the app's Bluetooth HCI log, and ships all **46 built-in scenes** 
 
 Everything here was verified on a real device (December 2026).
 
+> **Home Assistant users:** scene support for these controllers is already in
+> [LEDnetWF BLE](https://github.com/8none1/lednetwf_ble) **2.0.1-beta** pre-releases
+> (`build_iotbt_segment_effect_command`, same 46 scenes). Install the latest beta instead of patching.
+
 ## What's here
 
 | Path | What |
@@ -110,10 +114,9 @@ python tools/zengge_spi.py AA:BB:CC:DD:EE:FF list
 
 ## Home Assistant
 
-Until upstream support lands, LEDnetWF BLE can be patched locally: replace the effect list for the
-`IOTBT_SEGMENT` effect type with the names from `scenes.json`, and make
-`build_iotbt_segment_effect_command()` replay the scene payload (with brightness/speed substituted)
-using `cmd_family=0x0B`. See the upstream issue for details.
+Use [LEDnetWF BLE](https://github.com/8none1/lednetwf_ble) 2.0.1-beta or newer — it sends exactly these
+`E1 01` scene payloads (see upstream issues #83 and #97). The stable 2.0.0 sends a different layout
+and the device ignores it.
 
 ## Credits / disclaimer
 
